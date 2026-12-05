@@ -1,0 +1,84 @@
+body{font-family:'Cairo',sans-serif;background:#e2e8f0;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}
+#app-shell{position:relative;display:flex;flex-direction:column;width:100%;max-width:480px;height:100vh;background:#f8fafc;overflow:hidden}
+#main{flex:1;overflow-y:auto;padding:1rem 1rem 6rem;scrollbar-width:none}
+#main::-webkit-scrollbar{display:none}
+#nav{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#fff;border-top:1px solid #e2e8f0;padding:.5rem;z-index:30}
+.nav-btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 12px;border-radius:12px;color:#94a3b8;font-size:11px;font-weight:700}
+.nav-btn.on{color:#059669}
+#toast{position:absolute;top:7rem;left:1rem;right:1rem;background:#1e293b;color:#fff;padding:.75rem 1rem;border-radius:1rem;font-size:12px;font-weight:600;z-index:60}
+#toast.warn{background:#92400e}
+#sheet{position:absolute;inset:0;background:rgba(15,23,42,.6);z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:1rem}
+.hidden{display:none!important}
+.term-btn{flex:1;display:flex;justify-content:space-between;padding:4px 8px;border-radius:12px;border:1px solid #334155;background:#1e293b;color:#94a3b8;font-size:10px;font-weight:700}
+.term-btn.active{color:#6ee7b7;border-color:#047857}
+.term-btn.archived{color:#fcd34d}
+.term-btn.sel{background:#334155;color:#fff}
+.card{background:#fff;padding:1rem;border-radius:1.5rem;border:1px solid #f1f5f9}
+.btn-g,.btn-a,.btn-s,.btn-w,.btn-r{font-weight:700;font-size:12px;padding:.5rem .9rem;border-radius:.75rem;color:#fff}
+.btn-g{background:#059669}.btn-a{background:#d97706}.btn-s{background:#334155}.btn-r{background:#e11d48}
+.btn-w{background:#fff;color:#475569;border:1px solid #e2e8f0}
+.chip{font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px;background:#f1f5f9;color:#475569}
+.empty{text-align:center;font-size:12px;font-weight:700;color:#94a3b8;padding:2rem}
+.warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e;padding:.5rem .75rem;border-radius:1rem;font-size:12px;font-weight:700}
+.in{width:100%;padding:.6rem .8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:.75rem;font-size:13px}
+.beh{display:flex;justify-content:space-between;align-items:center;padding:.5rem .75rem;border-radius:.75rem;font-size:12px;font-weight:700;border:1px solid}
+.beh:disabled{opacity:.5}
+.beh.pos{background:#ecfdf5;border-color:#a7f3d0;color:#064e3b}.beh.pos b{background:#059669;color:#fff;padding:0 6px;border-radius:6px;font-size:10px}
+.beh.neg{background:#fff1f2;border-color:#fecdd3;color:#881337}.beh.neg b{background:#e11d48;color:#fff;padding:0 6px;border-radius:6px;font-size:10px}
+.fade-in{animation:fi .22s ease-out}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
+@media(min-width:640px){body{padding:1rem}#app-shell{height:880px;border:8px solid #0f172a;border-radius:2.5rem;box-shadow:0 25px 50px rgba(0,0,0,.25)}}
+@media(min-width:1024px){
+ body{padding:0;align-items:stretch}
+ #app-shell{max-width:100%;height:100vh;border:0;border-radius:0;display:grid;grid-template-columns:230px 1fr;grid-template-rows:auto minmax(0,1fr)}
+ #app-shell>header{grid-column:1/-1}
+ #nav{position:static;grid-column:1;grid-row:2;flex-direction:column;justify-content:flex-start;gap:6px;border-top:0;border-left:1px solid #e2e8f0;padding:16px 10px}
+ .nav-btn{flex-direction:row;gap:10px;padding:10px 12px;font-size:13px}
+ #main{grid-column:2;grid-row:2;min-height:0;padding:24px 32px 32px}
+ #main>div{max-width:1000px;margin:0 auto}
+}
+/* ===== الوضع الداكن ===== */
+html.dark{color-scheme:dark}
+html.dark body{background:#020617;color:#e2e8f0}
+html.dark #app-shell{background:#0b1220;border-color:#020617}
+html.dark #nav{background:#0f172a;border-color:#1e293b}
+html.dark .nav-btn.on{color:#34d399}
+html.dark .bg-white,html.dark .card{background:#111c2e;border-color:#1e293b}
+html.dark .bg-slate-50,html.dark .in{background:#17233a;border-color:#243349;color:#e2e8f0}
+html.dark .in::placeholder{color:#64748b}
+html.dark .bg-slate-100,html.dark .bg-slate-200{background:#1b2940}
+html.dark .bg-slate-200\/80{background:#17233a}
+html.dark .text-slate-900,html.dark .text-slate-800,html.dark .text-slate-700{color:#e2e8f0}
+html.dark .text-slate-600{color:#cbd5e1}
+html.dark .text-slate-500{color:#94a3b8}
+html.dark .text-slate-400{color:#7b8aa3}
+html.dark .border-slate-100,html.dark .border-slate-200,html.dark .border-slate-300{border-color:#243349}
+html.dark .bg-slate-400{background:#64748b}
+html.dark .bg-emerald-50{background:rgba(16,185,129,.12)}
+html.dark .bg-rose-50{background:rgba(244,63,94,.12)}
+html.dark .bg-amber-50{background:rgba(245,158,11,.12)}
+html.dark .border-emerald-100,html.dark .border-emerald-200,html.dark .border-emerald-300{border-color:rgba(16,185,129,.35)}
+html.dark .border-rose-200{border-color:rgba(244,63,94,.35)}
+html.dark .border-amber-200{border-color:rgba(245,158,11,.35)}
+html.dark .text-emerald-700,html.dark .text-emerald-600{color:#34d399}
+html.dark .text-rose-700,html.dark .text-rose-600{color:#fda4af}
+html.dark .text-blue-700{color:#93c5fd}
+html.dark .bg-slate-900.text-white{background:#0f172a;box-shadow:inset 0 0 0 1px #243349}
+html.dark .btn-w{background:#17233a;color:#cbd5e1;border-color:#243349}
+html.dark .chip{background:#1b2940;color:#cbd5e1}
+html.dark .warn{background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.3);color:#fcd34d}
+html.dark .empty{color:#64748b}
+html.dark .beh.pos{background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.3);color:#a7f3d0}
+html.dark .beh.neg{background:rgba(244,63,94,.12);border-color:rgba(244,63,94,.3);color:#fecdd3}
+html.dark #sheet{background:rgba(2,6,23,.75)}
+/* ===== الطباعة ===== */
+#print-area{display:none}
+@media print{
+ html.dark body,body{background:#fff!important;color:#000!important;display:block}
+ #app-shell{display:none!important}
+ #print-area{display:block!important;direction:rtl;font-family:'Cairo',sans-serif;padding:24px;color:#000}
+}
+/* PWA على الهاتف: ارتفاع الشاشة الفعلي والمنطقة الآمنة */
+@media(max-width:639px){@supports(height:100dvh){#app-shell{height:100dvh}}}
+@media(max-width:1023px){#nav{padding-bottom:calc(.5rem + env(safe-area-inset-bottom))}}
